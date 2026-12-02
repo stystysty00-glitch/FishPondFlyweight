@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="flyweight-pond" name="Flyweight - Fish Pond">
+    <mxGraphModel dx="1700" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2050" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="10" value="&lt;b&gt;Form1 (UI Client)&lt;/b&gt;&lt;hr/&gt;- simulation: PondSimulation&#10;- pondTimer: Timer&lt;hr/&gt;- ApplySelectedPreset(): void&#10;- btnAddSpeciesBatch_Click(sender, e): void&#10;- pondTimer_Tick(sender, e): void&#10;- picPond_Paint(sender, e): void" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="105" width="460" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;PondSimulation (Client)&lt;/b&gt;&lt;hr/&gt;- fishes: List&amp;lt;PondFish&amp;gt;&#10;+ Factory: FishFlyweightFactory&#10;+ Fishes: IReadOnlyList&amp;lt;PondFish&amp;gt;&lt;hr/&gt;+ AddFishBatch(species: string, count: int, w: int, h: int): string&#10;+ LoadPresetSet(presetIndex: int, w: int, h: int): List&amp;lt;string&amp;gt;&#10;+ StepSimulation(pondWidth: int, pondHeight: int): void&#10;+ RenderPond(g: Graphics, width: int, height: int): void&#10;+ GetMemoryStatisticsReport(): string" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="730" y="105" width="600" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;PondFish (Context)&lt;/b&gt;&lt;hr/&gt;+ X: float&#10;+ Y: float&#10;+ VelocityX: float&#10;+ VelocityY: float&#10;+ Scale: float&#10;+ Species: FishSpeciesFlyweight&lt;hr/&gt;+ PondFish(x, y, vx, vy, scale, species)&#10;+ Move(pondWidth: int, pondHeight: int): void&#10;+ Draw(g: Graphics): void" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="130" y="535" width="580" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;FishFlyweightFactory&lt;/b&gt;&lt;hr/&gt;- cache: Dictionary&amp;lt;string, FishSpeciesFlyweight&amp;gt;&#10;+ CacheHits: int&#10;+ CacheMisses: int&#10;+ CreatedFlyweightsCount: int&lt;hr/&gt;+ GetFishSpecies(speciesName: string): (FishSpeciesFlyweight, bool)&#10;+ ResetStatistics(): void&#10;- CreateSpeciesDefinition(speciesName: string): FishSpeciesFlyweight" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="515" width="640" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;FishSpeciesFlyweight (Flyweight)&lt;/b&gt;&lt;hr/&gt;+ SpeciesName: string&#10;+ BodyColor: Color&#10;+ FinColor: Color&#10;+ BaseLength: int&#10;+ BaseHeight: int&#10;- sharedTextureBuffer: byte[]&lt;hr/&gt;+ GetIntrinsicMemoryBytes(): int&#10;+ DrawFish(g: Graphics, x: float, y: float, scale: float, dir: int): void" style="verticalAlign=top;align=left;overflow=fill;fontSize=13;fontFamily=Segoe UI;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="830" width="640" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Uses" style="endArrow=open;endSize=12;dashed=1;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="10" target="11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="21" value="fishes (0..*)" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=open;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="11" target="12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="22" value="Factory" style="endArrow=open;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="11" target="13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="23" value="cache pool (Aggregation)" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=open;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="13" target="14"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="24" value="Species (Shared Flyweight)" style="endArrow=open;endSize=12;html=1;strokeWidth=2;strokeColor=#222222;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="12" target="14"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
